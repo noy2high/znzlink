@@ -1,309 +1,429 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="ZNZ Community - Komunitas eksklusif, bertumbuh bersama." />
-  <meta name="theme-color" content="#050507" />
-  <title>ZNZ Community</title>
+/* ===========================================================
+   ZNZ COMMUNITY — Bio Link
+   =========================================================== */
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+:root {
+  --bg-obsidian: #050507;
+  --bg-deep: #0B0B0F;
+  --white: #FFFFFF;
+  --text-soft: #E2E8F0;
+  --text-muted: rgba(226, 232, 240, 0.62);
+  --purple: #7C3AED;
+  --purple-bright: #9333EA;
+  --purple-soft: rgba(124, 58, 237, 0.35);
+  --glass: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.09);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --frame-width: 430px;
+}
 
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <main class="phone">
-    <div class="glow" aria-hidden="true"></div>
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-    <!-- Candlestick background penuh dari tepi kiri ke kanan -->
-    <div class="candles-wrap" aria-hidden="true">
-      <canvas id="candles" class="candles-bg"></canvas>
-    </div>
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000000; /* pure black sidebars on desktop */
+}
 
-    <section class="content">
-      <!-- 1. Logo ZNZ 100% solid & tajam -->
-      <div class="anim" style="--d: 0ms;">
-        <div class="avatar">
-          <img src="logo.png" alt="Logo ZNZ Community" />
-        </div>
-      </div>
+body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-      <!-- 2. Title & tagline -->
-      <header class="brand anim" style="--d: 160ms;">
-        <h1>ZNZ COMMUNITY</h1>
-        <p class="tagline">Komunitas eksklusif, bertumbuh bersama.</p>
-      </header>
+/* ---------- Mobile frame ---------- */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-obsidian) 100%);
+}
 
-      <!-- 3. Action buttons -->
-      <nav class="links">
-        <div class="anim" style="--d: 320ms;">
-          <button id="joinBtn" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="modal">
-            <span>Become The Pack</span>
-          </button>
-        </div>
+/* Subtle frame border only when shown on desktop/wider screens */
+@media (min-width: 431px) {
+  .phone {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
 
-        <div class="anim" style="--d: 440ms;">
-          <a class="btn btn-glass"
-             href="https://www.tiktok.com/@zenithnewzone?_r=1&_t=ZS-9CHYXr9pOOv"
-             target="_blank"
-             rel="noopener noreferrer">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.95a8.16 8.16 0 0 0 4.77 1.52V7.05a4.79 4.79 0 0 1-1.04-.36z"/>
-            </svg>
-            <span>FOLLOW TIKTOK</span>
-          </a>
-        </div>
-      </nav>
+/* Soft purple ambient glow, clipped by the frame */
+.glow {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.28) 0%,
+    rgba(147, 51, 234, 0.08) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: breathe 9s ease-in-out infinite;
+}
 
-      <footer class="footer anim" style="--d: 560ms;">
-        &copy; <span id="year"></span> ZNZ Community
-      </footer>
-    </section>
+/* Candlestick background: proporsional seperti awal & penuh sampai tepi kanan */
+.candles-wrap {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 100%;
+  height: 190px;
+  pointer-events: none;
+  z-index: 0;
+}
 
-    <!-- Countdown modal (bounded inside .phone) -->
-    <div id="modal" class="modal" role="presentation">
-      <div class="modal-backdrop" data-close></div>
+.candles-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.35;
+}
 
-      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
-        <p class="modal-eyebrow">Komunitas Eksklusif</p>
-        <h2 id="modalTitle" class="modal-title">Menuju WhatsApp Admin</h2>
-        <p id="modalDesc" class="modal-desc">
-          ZNZ Community adalah komunitas berbayar. Anda akan dialihkan ke WhatsApp kami untuk diberikan informasi lebih lanjut.
-        </p>
+/* ---------- Content ---------- */
+.content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    calc(72px + env(safe-area-inset-top, 0px))
+    24px
+    calc(32px + env(safe-area-inset-bottom, 0px));
+}
 
-        <div class="countdown-wrap">
-          <span class="countdown-label">Dialihkan dalam</span>
-          <div id="countdown" class="countdown" aria-live="polite">5</div>
-          <span class="countdown-unit">detik</span>
-        </div>
+/* Staggered fade-up entrance (wrapper elements only, so button hover transforms stay free) */
+.anim {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
 
-        <div class="modal-actions">
-          <button id="goNowBtn" class="btn btn-primary btn-sm" type="button">
-            <span>Lanjut ke WhatsApp Sekarang</span>
-          </button>
-          <button id="cancelBtn" class="btn btn-ghost btn-sm" type="button" data-close>
-            <span>Batal</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </main>
+/* Avatar: solid & opacity 100% agar logo terlihat jelas tidak samar */
+.avatar {
+  position: relative;
+  z-index: 3;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  opacity: 1;
+  background: #09090D;
+  border: 1.5px solid rgba(147, 51, 234, 0.8);
+  box-shadow:
+    0 0 0 6px rgba(124, 58, 237, 0.1),
+    0 0 32px rgba(124, 58, 237, 0.45);
+}
 
-  <script>
-    (() => {
-      const canvas = document.getElementById("candles");
-      const ctx = canvas.getContext("2d");
+.avatar img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 1 !important;
+  filter: none !important;
+}
 
-      const UP = "#7C3AED";   // candle naik: ungu
-      const DOWN = "#FFFFFF"; // candle turun: putih
+/* Title block */
+.brand {
+  margin-top: 28px;
+  text-align: center;
+}
 
-      const CANDLE_W = 10;
-      const GAP = 6;
-      const STEP = CANDLE_W + GAP;
-      const PAD = 30;
+.brand h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--white);
+}
 
-      const BUILD_MS = 110;        // jeda kemunculan tiap candle
-      const HOLD_MS = 1200;        // jeda saat rangkaian sudah penuh
-      const FADE_EACH_MS = 450;    // durasi memudar satu candle
-      const FADE_STAGGER_MS = 70;  // jeda antar candle yang mulai memudar
+.tagline {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
 
-      let w = 0, h = 0, dpr = 1, count = 0;
-      let series = [], minP = 0, maxP = 1;
-      let phase = "build", phaseStart = 0, revealed = 0;
+/* Link list */
+.links {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
 
-      const makeSeries = (n) => {
-        const arr = [];
-        let p = 100;
-        for (let i = 0; i < n; i++) {
-          const open = p;
-          const close = open + (Math.random() - 0.48) * 6;
-          const high = Math.max(open, close) + Math.random() * 2.5;
-          const low = Math.min(open, close) - Math.random() * 2.5;
-          arr.push({ open, close, high, low });
-          p = close;
-        }
-        return arr;
-      };
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 58px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
 
-      const computeRange = () => {
-        minP = Infinity;
-        maxP = -Infinity;
-        for (const c of series) {
-          minP = Math.min(minP, c.low);
-          maxP = Math.max(maxP, c.high);
-        }
-      };
+.btn:active {
+  transform: scale(0.97);
+}
 
-      const newCycle = (now) => {
-        series = makeSeries(count);
-        computeRange();
-        phase = "build";
-        phaseStart = now;
-        revealed = 0;
-      };
+.btn:focus-visible {
+  outline: 2px solid rgba(147, 51, 234, 0.85);
+  outline-offset: 3px;
+}
 
-      const resize = () => {
-        dpr = window.devicePixelRatio || 1;
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = Math.max(1, Math.floor(w * dpr));
-        canvas.height = Math.max(1, Math.floor(h * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        // Math.ceil + 1 agar candle menyentuh & melewati tepi kanan layar tanpa sisa kosong
-        count = Math.max(1, Math.ceil(w / STEP) + 1);
-        newCycle(performance.now());
-      };
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease);
+}
 
-      const y = (v) => {
-        const scale = (h - PAD * 2) / (maxP - minP || 1);
-        return h - PAD - (v - minP) * scale;
-      };
+/* Primary */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-bright) 100%);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(124, 58, 237, 0.2),
+    0 10px 30px -10px rgba(124, 58, 237, 0.65);
+}
 
-      const drawCandles = (alphaFor) => {
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < revealed; i++) {
-          const alpha = alphaFor(i);
-          if (alpha <= 0) continue;
-          ctx.globalAlpha = alpha;
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(147, 51, 234, 0.45),
+    0 16px 40px -8px rgba(124, 58, 237, 0.8);
+}
 
-          const c = series[i];
-          const x = i * STEP;
-          const isUp = c.close >= c.open;
-          const color = isUp ? UP : DOWN;
-          const cx = x + CANDLE_W / 2;
+/* Secondary glass */
+.btn-glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
 
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(cx, y(c.high));
-          ctx.lineTo(cx, y(c.low));
-          ctx.stroke();
+.btn-glass:hover {
+  transform: translateY(-2px);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--bg-obsidian);
+  box-shadow: 0 12px 34px -10px rgba(147, 51, 234, 0.7);
+}
 
-          const top = y(Math.max(c.open, c.close));
-          const bodyH = Math.max(Math.abs(y(c.open) - y(c.close)), 2);
-          ctx.fillStyle = color;
-          ctx.fillRect(x, top, CANDLE_W, bodyH);
-        }
-        ctx.globalAlpha = 1;
-      };
+.btn-glass:hover .icon {
+  color: var(--purple);
+  transform: scale(1.08);
+}
 
-      const frame = (t) => {
-        const elapsed = t - phaseStart;
+/* Ghost (modal cancel) */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-soft);
+}
 
-        if (phase === "build") {
-          revealed = Math.min(count, Math.floor(elapsed / BUILD_MS) + 1);
-          drawCandles(() => 1);
-          if (revealed >= count) {
-            phase = "hold";
-            phaseStart = t;
-          }
-        } else if (phase === "hold") {
-          drawCandles(() => 1);
-          if (elapsed >= HOLD_MS) {
-            phase = "fade";
-            phaseStart = t;
-          }
-        } else if (phase === "fade") {
-          drawCandles((i) => {
-            const start = i * FADE_STAGGER_MS;
-            const p = (elapsed - start) / FADE_EACH_MS;
-            return Math.max(0, 1 - Math.min(Math.max(p, 0), 1));
-          });
-          const totalFade = (count - 1) * FADE_STAGGER_MS + FADE_EACH_MS;
-          if (elapsed >= totalFade) newCycle(t);
-        }
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+}
 
-        requestAnimationFrame(frame);
-      };
+.btn-sm {
+  height: 52px;
+  font-size: 13px;
+}
 
-      window.addEventListener("resize", resize);
-      resize();
-      requestAnimationFrame(frame);
-    })();
-  </script>
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding-top: 48px;
+  font-size: 12px;
+  color: rgba(226, 232, 240, 0.35);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
 
-  <script>
-    (() => {
-      /* =========================================================
-         CONFIG
-         ⚠️ GANTI URL di bawah dengan link WhatsApp admin asli kamu.
-         Contoh format: https://wa.me/628xxxxxxxxxx
-         ========================================================= */
-      const WA_URL = "https://wa.me/6281234567890";
-      const COUNTDOWN_FROM = 5;
+/* ---------- Modal (bounded inside .phone) ---------- */
+.modal {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
 
-      const joinBtn   = document.getElementById("joinBtn");
-      const modal     = document.getElementById("modal");
-      const countdown = document.getElementById("countdown");
-      const goNowBtn  = document.getElementById("goNowBtn");
-      const cancelBtn = document.getElementById("cancelBtn");
-      const yearEl    = document.getElementById("year");
+.modal.is-open {
+  display: flex;
+}
 
-      let timerId = null;
-      let remaining = COUNTDOWN_FROM;
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease both;
+}
 
-      yearEl.textContent = new Date().getFullYear();
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(22, 22, 30, 0.94), rgba(8, 8, 12, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 60px -20px rgba(124, 58, 237, 0.5);
+  animation: scaleIn 0.45s var(--ease) both;
+}
 
-      const render = () => {
-        countdown.textContent = remaining;
-        countdown.classList.remove("tick");
-        void countdown.offsetWidth;
-        countdown.classList.add("tick");
-      };
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
 
-      const redirectToWhatsApp = () => {
-        window.location.href = WA_URL;
-      };
+.modal-desc {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
 
-      const stopTimer = () => {
-        if (timerId !== null) {
-          clearInterval(timerId);
-          timerId = null;
-        }
-      };
+/* Countdown polos (tanpa lingkaran atau pulse) */
+.countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 22px 0 24px;
+}
 
-      const openModal = () => {
-        remaining = COUNTDOWN_FROM;
-        render();
-        modal.classList.add("is-open");
-        cancelBtn.focus();
+.countdown-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
 
-        stopTimer();
-        timerId = setInterval(() => {
-          remaining -= 1;
-          if (remaining <= 0) {
-            stopTimer();
-            redirectToWhatsApp();
-            return;
-          }
-          render();
-        }, 1000);
-      };
+.countdown {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
 
-      const closeModal = () => {
-        stopTimer();
-        modal.classList.remove("is-open");
-        joinBtn.focus();
-      };
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-      joinBtn.addEventListener("click", openModal);
-      goNowBtn.addEventListener("click", () => {
-        stopTimer();
-        redirectToWhatsApp();
-      });
-      cancelBtn.addEventListener("click", closeModal);
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-      modal.addEventListener("click", (e) => {
-        if (e.target.matches("[data-close]")) closeModal();
-      });
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
-      });
-    })();
-  </script>
-</body>
-</html>
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;    transform: translateX(-50%) scale(1.05); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .anim {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 360px) {
+  .brand h1 {
+    font-size: 26px;
+  }
+}
