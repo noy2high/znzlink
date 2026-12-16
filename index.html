@@ -17,12 +17,13 @@
 <body>
   <main class="phone">
     <div class="glow" aria-hidden="true"></div>
+    <canvas id="candles" class="candles-bg" aria-hidden="true"></canvas>
 
     <section class="content">
       <!-- 1. Avatar -->
       <div class="anim" style="--d: 0ms;">
-        <div class="avatar" aria-hidden="true">
-          <span>Z</span>
+        <div class="avatar">
+          <img src="logo.png" alt="Logo ZNZ Community" />
         </div>
       </div>
 
@@ -36,7 +37,7 @@
       <nav class="links">
         <div class="anim" style="--d: 320ms;">
           <button id="joinBtn" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="modal">
-            <span>JOIN OUR COMMUNITY</span>
+            <span>Become The Pack</span>
           </button>
         </div>
 
@@ -66,7 +67,7 @@
         <p class="modal-eyebrow">Komunitas Eksklusif</p>
         <h2 id="modalTitle" class="modal-title">Menuju WhatsApp Admin</h2>
         <p id="modalDesc" class="modal-desc">
-          ZNZ Community adalah komunitas berbayar dan eksklusif. Kamu akan otomatis dialihkan ke WhatsApp admin kami dalam 5 detik untuk proses pendaftaran dan informasi lebih lanjut.
+          ZNZ Community adalah komunitas berbayar. Anda akan dialihkan ke WhatsApp kami untuk diberikan informasi lebih lanjut.
         </p>
 
         <div class="countdown-wrap">
@@ -86,6 +87,138 @@
       </div>
     </div>
   </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("candles");
+      const ctx = canvas.getContext("2d");
+
+      const UP = "#7C3AED";   // candle naik: ungu
+      const DOWN = "#FFFFFF"; // candle turun: putih
+
+      const CANDLE_W = 10;
+      const GAP = 6;
+      const STEP = CANDLE_W + GAP;
+      const PAD = 30;
+
+      const BUILD_MS = 110;        // jeda kemunculan tiap candle
+      const HOLD_MS = 1200;        // jeda saat rangkaian sudah penuh
+      const FADE_EACH_MS = 450;    // durasi memudar satu candle
+      const FADE_STAGGER_MS = 70;  // jeda antar candle yang mulai memudar
+
+      let w = 0, h = 0, dpr = 1, count = 0;
+      let series = [], minP = 0, maxP = 1;
+      let phase = "build", phaseStart = 0, revealed = 0;
+
+      const makeSeries = (n) => {
+        const arr = [];
+        let p = 100;
+        for (let i = 0; i < n; i++) {
+          const open = p;
+          const close = open + (Math.random() - 0.48) * 6;
+          const high = Math.max(open, close) + Math.random() * 2.5;
+          const low = Math.min(open, close) - Math.random() * 2.5;
+          arr.push({ open, close, high, low });
+          p = close;
+        }
+        return arr;
+      };
+
+      const computeRange = () => {
+        minP = Infinity;
+        maxP = -Infinity;
+        for (const c of series) {
+          minP = Math.min(minP, c.low);
+          maxP = Math.max(maxP, c.high);
+        }
+      };
+
+      const newCycle = (now) => {
+        series = makeSeries(count);
+        computeRange();
+        phase = "build";
+        phaseStart = now;
+        revealed = 0;
+      };
+
+      const resize = () => {
+        dpr = window.devicePixelRatio || 1;
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        count = Math.max(1, Math.floor(w / STEP));
+        newCycle(performance.now());
+      };
+
+      const y = (v) => {
+        const scale = (h - PAD * 2) / (maxP - minP || 1);
+        return h - PAD - (v - minP) * scale;
+      };
+
+      const drawCandles = (alphaFor) => {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < revealed; i++) {
+          const alpha = alphaFor(i);
+          if (alpha <= 0) continue;
+          ctx.globalAlpha = alpha;
+
+          const c = series[i];
+          const x = i * STEP;
+          const isUp = c.close >= c.open;
+          const color = isUp ? UP : DOWN;
+          const cx = x + CANDLE_W / 2;
+
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cx, y(c.high));
+          ctx.lineTo(cx, y(c.low));
+          ctx.stroke();
+
+          const top = y(Math.max(c.open, c.close));
+          const bodyH = Math.max(Math.abs(y(c.open) - y(c.close)), 2);
+          ctx.fillStyle = color;
+          ctx.fillRect(x, top, CANDLE_W, bodyH);
+        }
+        ctx.globalAlpha = 1;
+      };
+
+      const frame = (t) => {
+        const elapsed = t - phaseStart;
+
+        if (phase === "build") {
+          revealed = Math.min(count, Math.floor(elapsed / BUILD_MS) + 1);
+          drawCandles(() => 1);
+          if (revealed >= count) {
+            phase = "hold";
+            phaseStart = t;
+          }
+        } else if (phase === "hold") {
+          drawCandles(() => 1);
+          if (elapsed >= HOLD_MS) {
+            phase = "fade";
+            phaseStart = t;
+          }
+        } else if (phase === "fade") {
+          drawCandles((i) => {
+            const start = i * FADE_STAGGER_MS;
+            const p = (elapsed - start) / FADE_EACH_MS;
+            return Math.max(0, 1 - Math.min(Math.max(p, 0), 1));
+          });
+          const totalFade = (count - 1) * FADE_STAGGER_MS + FADE_EACH_MS;
+          if (elapsed >= totalFade) newCycle(t);
+        }
+
+        requestAnimationFrame(frame);
+      };
+
+      window.addEventListener("resize", resize);
+      resize();
+      requestAnimationFrame(frame);
+    })();
+  </script>
 
   <script>
     (() => {
