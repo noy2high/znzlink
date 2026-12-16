@@ -80,46 +80,28 @@ body {
   animation: breathe 9s ease-in-out infinite;
 }
 
-/* Seamless candlestick background (no visible left/right edges) */
+/* Candlestick background: proporsional seperti awal & penuh sampai tepi kanan */
 .candles-wrap {
   position: absolute;
-  top: 24px;
+  top: 28px;
   left: 0;
-  right: 0;
-  height: 170px;
+  width: 100%;
+  height: 190px;
   pointer-events: none;
   z-index: 0;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 14%,
-    #000000 32%,
-    #000000 68%,
-    rgba(0, 0, 0, 0.65) 86%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 0, 0, 0.65) 14%,
-    #000000 32%,
-    #000000 68%,
-    rgba(0, 0, 0, 0.65) 86%,
-    transparent 100%
-  );
 }
 
 .candles-bg {
   width: 100%;
   height: 100%;
   display: block;
-  opacity: 0.28;
+  opacity: 0.35;
 }
 
 /* ---------- Content ---------- */
 .content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1;
   width: 100%;
   display: flex;
@@ -139,9 +121,10 @@ body {
   animation-delay: var(--d, 0ms);
 }
 
-/* Avatar */
+/* Avatar: solid & opacity 100% agar logo terlihat jelas tidak samar */
 .avatar {
   position: relative;
+  z-index: 3;
   width: 104px;
   height: 104px;
   border-radius: 50%;
@@ -149,10 +132,11 @@ body {
   display: grid;
   place-items: center;
   padding: 10px;
-  background: linear-gradient(145deg, rgba(124, 58, 237, 0.35), rgba(11, 11, 15, 0.9));
-  border: 1.5px solid rgba(147, 51, 234, 0.7);
+  opacity: 1;
+  background: #09090D;
+  border: 1.5px solid rgba(147, 51, 234, 0.8);
   box-shadow:
-    0 0 0 6px rgba(124, 58, 237, 0.08),
+    0 0 0 6px rgba(124, 58, 237, 0.1),
     0 0 32px rgba(124, 58, 237, 0.45);
 }
 
@@ -164,7 +148,8 @@ body {
   max-height: 100%;
   object-fit: contain;
   display: block;
-  border-radius: 50%;
+  opacity: 1 !important;
+  filter: none !important;
 }
 
 /* Title block */
