@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="ZNZ Community - Komunitas eksklusif untuk trader dan pejuang cuan bareng." />
+  <meta name="theme-color" content="#050507" />
+  <title>ZNZ Community</title>
 
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="phone">
+    <div class="glow" aria-hidden="true"></div>
+
+    <section class="content">
+      <!-- 1. Avatar -->
+      <div class="anim" style="--d: 0ms;">
+        <div class="avatar" aria-hidden="true">
+          <span>Z</span>
+        </div>
+      </div>
+
+      <!-- 2. Title & tagline -->
+      <header class="brand anim" style="--d: 160ms;">
+        <h1>ZNZ COMMUNITY</h1>
+        <p class="tagline">Komunitas eksklusif, bertumbuh bersama.</p>
+      </header>
+
+      <!-- 3. Action buttons -->
+      <nav class="links">
+        <div class="anim" style="--d: 320ms;">
+          <button id="joinBtn" class="btn btn-primary" type="button" aria-haspopup="dialog" aria-controls="modal">
+            <span>JOIN OUR COMMUNITY</span>
+          </button>
+        </div>
+
+        <div class="anim" style="--d: 440ms;">
+          <a class="btn btn-glass"
+             href="https://www.tiktok.com/@zenithnewzone?_r=1&_t=ZS-9CHYXr9pOOv"
+             target="_blank"
+             rel="noopener noreferrer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.95a8.16 8.16 0 0 0 4.77 1.52V7.05a4.79 4.79 0 0 1-1.04-.36z"/>
+            </svg>
+            <span>FOLLOW TIKTOK</span>
+          </a>
+        </div>
+      </nav>
+
+      <footer class="footer anim" style="--d: 560ms;">
+        &copy; <span id="year"></span> ZNZ Community
+      </footer>
+    </section>
+
+    <!-- Countdown modal (bounded inside .phone) -->
+    <div id="modal" class="modal" role="presentation">
+      <div class="modal-backdrop" data-close></div>
+
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+        <p class="modal-eyebrow">Komunitas Eksklusif</p>
+        <h2 id="modalTitle" class="modal-title">Menuju WhatsApp Admin</h2>
+        <p id="modalDesc" class="modal-desc">
+          ZNZ Community adalah komunitas berbayar dan eksklusif. Kamu akan otomatis dialihkan ke WhatsApp admin kami dalam 5 detik untuk proses pendaftaran dan informasi lebih lanjut.
+        </p>
+
+        <div class="countdown-wrap">
+          <span class="countdown-label">Dialihkan dalam</span>
+          <div id="countdown" class="countdown" aria-live="polite">5</div>
+          <span class="countdown-unit">detik</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="goNowBtn" class="btn btn-primary btn-sm" type="button">
+            <span>Lanjut ke WhatsApp Sekarang</span>
+          </button>
+          <button id="cancelBtn" class="btn btn-ghost btn-sm" type="button" data-close>
+            <span>Batal</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      /* =========================================================
+         CONFIG
+         ⚠️ GANTI URL di bawah dengan link WhatsApp admin asli kamu.
+         Contoh format: https://wa.me/628xxxxxxxxxx
+         ========================================================= */
+      const WA_URL = "https://wa.me/6281234567890";
+      const COUNTDOWN_FROM = 5;
+
+      const joinBtn   = document.getElementById("joinBtn");
+      const modal     = document.getElementById("modal");
+      const countdown = document.getElementById("countdown");
+      const goNowBtn  = document.getElementById("goNowBtn");
+      const cancelBtn = document.getElementById("cancelBtn");
+      const yearEl    = document.getElementById("year");
+
+      let timerId = null;
+      let remaining = COUNTDOWN_FROM;
+
+      yearEl.textContent = new Date().getFullYear();
+
+      const render = () => {
+        countdown.textContent = remaining;
+        countdown.classList.remove("tick");
+        void countdown.offsetWidth; // restart the pulse animation
+        countdown.classList.add("tick");
+      };
+
+      const redirectToWhatsApp = () => {
+        window.location.href = WA_URL;
+      };
+
+      const stopTimer = () => {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const openModal = () => {
+        remaining = COUNTDOWN_FROM;
+        render();
+        modal.classList.add("is-open");
+        cancelBtn.focus();
+
+        stopTimer();
+        timerId = setInterval(() => {
+          remaining -= 1;
+          if (remaining <= 0) {
+            stopTimer();
+            redirectToWhatsApp();
+            return;
+          }
+          render();
+        }, 1000);
+      };
+
+      const closeModal = () => {
+        stopTimer();
+        modal.classList.remove("is-open");
+        joinBtn.focus();
+      };
+
+      joinBtn.addEventListener("click", openModal);
+      goNowBtn.addEventListener("click", () => {
+        stopTimer();
+        redirectToWhatsApp();
+      });
+      cancelBtn.addEventListener("click", closeModal);
+
+      // Close when tapping the backdrop
+      modal.addEventListener("click", (e) => {
+        if (e.target.matches("[data-close]")) closeModal();
+      });
+
+      // Close with Escape key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
