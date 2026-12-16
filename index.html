@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="ZNZ Community - Komunitas eksklusif untuk trader dan pejuang cuan bareng." />
+  <meta name="description" content="ZNZ Community - Komunitas eksklusif, bertumbuh bersama." />
   <meta name="theme-color" content="#050507" />
   <title>ZNZ Community</title>
 
@@ -17,10 +17,14 @@
 <body>
   <main class="phone">
     <div class="glow" aria-hidden="true"></div>
-    <canvas id="candles" class="candles-bg" aria-hidden="true"></canvas>
+
+    <!-- Seamless candlestick background -->
+    <div class="candles-wrap" aria-hidden="true">
+      <canvas id="candles" class="candles-bg"></canvas>
+    </div>
 
     <section class="content">
-      <!-- 1. Avatar -->
+      <!-- 1. Logo ZNZ di dalam lingkaran avatar -->
       <div class="anim" style="--d: 0ms;">
         <div class="avatar">
           <img src="logo.png" alt="Logo ZNZ Community" />
@@ -99,7 +103,7 @@
       const CANDLE_W = 10;
       const GAP = 6;
       const STEP = CANDLE_W + GAP;
-      const PAD = 30;
+      const PAD = 24;
 
       const BUILD_MS = 110;        // jeda kemunculan tiap candle
       const HOLD_MS = 1200;        // jeda saat rangkaian sudah penuh
@@ -145,8 +149,8 @@
         dpr = window.devicePixelRatio || 1;
         w = canvas.clientWidth;
         h = canvas.clientHeight;
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         count = Math.max(1, Math.floor(w / STEP));
         newCycle(performance.now());
@@ -245,7 +249,7 @@
       const render = () => {
         countdown.textContent = remaining;
         countdown.classList.remove("tick");
-        void countdown.offsetWidth; // restart the pulse animation
+        void countdown.offsetWidth;
         countdown.classList.add("tick");
       };
 
@@ -291,12 +295,10 @@
       });
       cancelBtn.addEventListener("click", closeModal);
 
-      // Close when tapping the backdrop
       modal.addEventListener("click", (e) => {
         if (e.target.matches("[data-close]")) closeModal();
       });
 
-      // Close with Escape key
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
       });
