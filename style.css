@@ -1,1 +1,426 @@
+/* ===========================================================
+   ZNZ COMMUNITY — Bio Link
+   =========================================================== */
 
+:root {
+  --bg-obsidian: #050507;
+  --bg-deep: #0B0B0F;
+  --white: #FFFFFF;
+  --text-soft: #E2E8F0;
+  --text-muted: rgba(226, 232, 240, 0.62);
+  --purple: #7C3AED;
+  --purple-bright: #9333EA;
+  --purple-soft: rgba(124, 58, 237, 0.35);
+  --glass: rgba(255, 255, 255, 0.04);
+  --line: rgba(255, 255, 255, 0.09);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --frame-width: 430px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #000000; /* pure black sidebars on desktop */
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Mobile frame ---------- */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-obsidian) 100%);
+}
+
+/* Subtle frame border only when shown on desktop/wider screens */
+@media (min-width: 431px) {
+  .phone {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Soft purple ambient glow, clipped by the frame */
+.glow {
+  position: absolute;
+  top: -160px;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.28) 0%,
+    rgba(147, 51, 234, 0.08) 42%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+  animation: breathe 9s ease-in-out infinite;
+}
+
+/* ---------- Content ---------- */
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    calc(64px + env(safe-area-inset-top, 0px))
+    24px
+    calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Staggered fade-up entrance (wrapper elements only, so button hover transforms stay free) */
+.anim {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeUp 0.8s var(--ease) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Avatar */
+.avatar {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.35), rgba(255, 255, 255, 0.03));
+  border: 1.5px solid rgba(147, 51, 234, 0.7);
+  box-shadow:
+    0 0 0 6px rgba(124, 58, 237, 0.08),
+    0 0 32px rgba(124, 58, 237, 0.45);
+}
+
+.avatar span {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+/* Title block */
+.brand {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--white);
+}
+
+.tagline {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
+
+/* Link list */
+.links {
+  width: 100%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 58px;
+  padding: 0 20px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(147, 51, 234, 0.85);
+  outline-offset: 3px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+/* Primary */
+.btn-primary {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--purple-bright) 100%);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(124, 58, 237, 0.2),
+    0 10px 30px -10px rgba(124, 58, 237, 0.65);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(147, 51, 234, 0.45),
+    0 16px 40px -8px rgba(124, 58, 237, 0.8);
+}
+
+/* Secondary glass */
+.btn-glass {
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--bg-obsidian);
+  box-shadow: 0 12px 34px -10px rgba(147, 51, 234, 0.7);
+}
+
+.btn-glass:hover .icon {
+  color: var(--purple);
+  transform: scale(1.08);
+}
+
+/* Ghost (modal cancel) */
+.btn-ghost {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-soft);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.btn-sm {
+  height: 52px;
+  font-size: 13px;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding-top: 48px;
+  font-size: 12px;
+  color: rgba(226, 232, 240, 0.35);
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+/* ---------- Modal (bounded inside .phone) ---------- */
+.modal {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal.is-open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 7, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease both;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(160deg, rgba(22, 22, 30, 0.94), rgba(8, 8, 12, 0.97));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 60px -20px rgba(124, 58, 237, 0.5);
+  animation: scaleIn 0.45s var(--ease) both;
+}
+
+.modal-eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-bright);
+}
+
+.modal-title {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+.modal-desc {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Countdown */
+.countdown-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 26px;
+}
+
+.countdown-label,
+.countdown-unit {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.countdown {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+  border: 1.5px solid rgba(147, 51, 234, 0.7);
+  background: rgba(124, 58, 237, 0.1);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.35);
+}
+
+.countdown.tick {
+  animation: pulse 0.6s var(--ease);
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.75; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 1;    transform: translateX(-50%) scale(1.05); }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .anim {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 360px) {
+  .brand h1 {
+    font-size: 26px;
+  }
+}
