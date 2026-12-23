@@ -229,6 +229,24 @@ body {
   transition: transform 0.35s var(--ease);
 }
 
+/* Solid black buttons */
+.btn-black {
+  background: #000000;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-black:hover {
+  transform: translateY(-2px);
+  background: #141414;
+  border-color: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.85);
+}
+
+.btn-black .btn-label-white {
+  color: var(--white);
+}
+
 /* Primary */
 .btn-primary {
   background: linear-gradient(135deg, var(--purple) 0%, var(--purple-bright) 100%);
