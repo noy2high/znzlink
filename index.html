@@ -229,8 +229,11 @@
          ⚠️ GANTI URL di bawah dengan link WhatsApp admin asli kamu.
          Contoh format: https://wa.me/628xxxxxxxxxx
          ========================================================= */
-      const WA_URL = "https://wa.me/6281234567890";
+      const WA_PHONE = "628111805124";
+      const WA_MESSAGE = "Halo Admin ZNZ! Saya ingin bergabung dalam komunitas";
+      const WA_URL = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_MESSAGE)}`;
       const COUNTDOWN_FROM = 5;
+
 
       const joinBtn   = document.getElementById("joinBtn");
       const modal     = document.getElementById("modal");
