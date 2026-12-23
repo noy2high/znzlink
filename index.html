@@ -38,11 +38,10 @@
       </header>
 
       <!-- 3. Action buttons -->
-            <!-- 3. Action buttons -->
       <nav class="links">
         <div class="anim" style="--d: 320ms;">
           <button id="joinBtn" class="btn btn-black" type="button" aria-haspopup="dialog" aria-controls="modal">
-            <span>JOIN COMMUNITY</span>
+            <span class="btn-label-white">JOIN COMMUNITY</span>
           </button>
         </div>
 
@@ -86,7 +85,7 @@
         </div>
 
         <div class="modal-actions">
-          <button id="goNowBtn" class="btn btn-primary btn-sm" type="button">
+          <button id="goNowBtn" class="btn btn-black btn-sm" type="button">
             <span>Lanjut ke WhatsApp Sekarang</span>
           </button>
           <button id="cancelBtn" class="btn btn-ghost btn-sm" type="button" data-close>
@@ -231,16 +230,10 @@
 
   <script>
     (() => {
-      /* =========================================================
-         CONFIG
-         ⚠️ GANTI URL di bawah dengan link WhatsApp admin asli kamu.
-         Contoh format: https://wa.me/628xxxxxxxxxx
-         ========================================================= */
       const WA_PHONE = "628111805124";
       const WA_MESSAGE = "Halo Admin ZNZ! Saya ingin bergabung dalam komunitas";
       const WA_URL = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(WA_MESSAGE)}`;
       const COUNTDOWN_FROM = 5;
-
 
       const joinBtn   = document.getElementById("joinBtn");
       const modal     = document.getElementById("modal");
